@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alvin Dwi Saputro (Chip Munk) | TKJ SMK Bina Mandiri Multimedia</title>
+  <meta name="description" content="Profil Alvin Dwi Saputro, siswa kelas 11 TKJ 2 SMK Bina Mandiri Multimedia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Tema: jalan malam. Biru malam + cahaya lampu depan (cyan) + lampu rem (merah). */
+    :root {
+      --night: #070b1c;
+      --asphalt: #0e1530;
+      --line: #222b4f;
+      --headlight: #7fe8ff;
+      --taillight: #ff4d3d;
+      --text: #e8ecfa;
+      --muted: #9aa3c4;
+      --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+      --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--headlight);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--headlight);
+      color: var(--night);
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      z-index: 20;
+    }
+    .skip:focus { top: 1rem; }
+
+    /* ---------- Bilah atas ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
+      background: rgba(7, 11, 28, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .topbar nav { display: flex; gap: clamp(0.9rem, 3vw, 2rem); }
+    .topbar nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .topbar nav a:hover { color: var(--text); border-color: var(--headlight); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 3.6rem);
+      display: flex;
+      align-items: center;
+      padding: 4rem clamp(1.25rem, 5vw, 4rem) 7rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(127, 232, 255, 0.18), transparent 70%),
+        linear-gradient(to bottom, var(--night) 40%, #0b1330);
+    }
+
+    .hero { justify-content: space-between; gap: 3rem; }
+
+    .portrait { position: relative; z-index: 2; margin: 0; flex: 0 0 auto; }
+    .frame {
+      position: relative;
+      width: min(21rem, 80vw);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--asphalt);
+      border: 1px solid var(--headlight);
+      border-bottom: 4px solid var(--taillight);
+      border-radius: 4px;
+      box-shadow: 0 0 0 8px rgba(127, 232, 255, 0.07), 0 0 70px rgba(127, 232, 255, 0.25);
+    }
+    .frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .initials {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 5rem;
+      color: var(--headlight);
+      opacity: 0.55;
+    }
+
+    .hero-text { position: relative; z-index: 2; max-width: 40rem; }
+
+    .status {
+      display: inline-block;
+      color: var(--headlight);
+      font-size: 0.95rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--taillight);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 5.6rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 40px rgba(127, 232, 255, 0.25);
+    }
+
+    .alias {
+      margin-top: 0.9rem;
+      font-family: var(--display);
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      color: var(--muted);
+    }
+    .alias strong { color: var(--headlight); font-weight: 700; }
+
+    .lead {
+      margin-top: 1.6rem;
+      max-width: 34rem;
+      color: var(--muted);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+    .btn {
+      font-family: var(--display);
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.8rem 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn:hover { border-color: var(--headlight); }
+    .btn.primary {
+      background: var(--headlight);
+      border-color: var(--headlight);
+      color: var(--night);
+    }
+    .btn.primary:hover { background: #a8f0ff; }
+
+    /* Jalan malam: satu-satunya animasi otomatis di halaman */
+    .road {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62%;
+      perspective: 420px;
+      z-index: 1;
+      -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+              mask-image: linear-gradient(to top, #000 35%, transparent);
+    }
+    .plane {
+      position: absolute;
+      left: 50%;
+      bottom: -20%;
+      width: min(86vw, 70rem);
+      height: 170%;
+      transform: translateX(-50%) rotateX(68deg);
+      transform-origin: 50% 100%;
+      background:
+        linear-gradient(to right,
+          transparent 0 47.6%, var(--headlight) 47.6% 48%, transparent 48% 52%, var(--headlight) 52% 52.4%, transparent 52.4%),
+        repeating-linear-gradient(to bottom,
+          transparent 0 70px, rgba(255, 255, 255, 0.85) 70px 140px) 50% 0 / 1.2% 100% no-repeat,
+        linear-gradient(to right, transparent, rgba(14, 21, 48, 0.9) 20% 80%, transparent);
+      animation: ride 1.1s linear infinite;
+    }
+    @keyframes ride {
+      to { background-position: 0 0, 50% 140px, 0 0; }
+    }
+
+    /* ---------- Bagian umum ---------- */
+    .section {
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem) 0;
+    }
+    .section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 2rem;
+    }
+    .section h3 { font-size: 1.3rem; font-weight: 700; }
+
+    /* Data diri: seperti lembar data kendaraan */
+    .sheet {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      background: var(--asphalt);
+    }
+    .sheet > div {
+      padding: 1.1rem 1.3rem;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet dt { color: var(--muted); font-size: 0.9rem; }
+    .sheet dd { margin: 0.25rem 0 0; font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+
+    /* Keahlian: daftar baris, bukan kartu */
+    .skills { list-style: none; margin: 0; padding: 0; }
+    .skills li {
+      display: grid;
+      grid-template-columns: minmax(10rem, 1fr) 2fr;
+      gap: 0.5rem 2rem;
+      padding: 1.6rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .skills li:last-child { border-bottom: 1px solid var(--line); }
+    .skills h3 { color: var(--headlight); }
+    .skills p { color: var(--muted); max-width: 38rem; }
+
+    /* Hobi */
+    .hobbies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 1.25rem;
+    }
+    .hobby {
+      padding: 2rem 1.8rem;
+      background: var(--asphalt);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--headlight);
+      border-radius: 4px;
+    }
+    .hobby.night {
+      background: linear-gradient(160deg, #1a0f22, var(--asphalt) 70%);
+      border-top-color: var(--taillight);
+    }
+    .hobby p { margin-top: 0.8rem; color: var(--muted); }
+
+    /* Rencana: urutan nyata, jadi memakai garis waktu */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 2rem;
+      border-left: 2px solid var(--line);
+    }
+    .timeline li { position: relative; padding-bottom: 2.2rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: calc(-2rem - 7px);
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--night);
+      border: 2px solid var(--headlight);
+    }
+    .timeline li:last-child::before {
+      background: var(--taillight);
+      border-color: var(--taillight);
+      box-shadow: 0 0 14px var(--taillight);
+    }
+    .timeline p { margin-top: 0.4rem; color: var(--muted); max-width: 34rem; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: clamp(4rem, 8vw, 7rem);
+      padding: 2rem clamp(1.25rem, 5vw, 4rem);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Responsif ---------- */
+    @media (max-width: 860px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 2.5rem; }
+      .portrait { order: -1; }
+      .frame { width: min(13rem, 60vw); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .skills li { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .plane { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#utama">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <a class="brand" href="#atas">Chip Munk</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#profil">Profil</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#hobi">Hobi</a>
+      <a href="#rencana">Rencana</a>
+    </nav>
+  </header>
+
+  <main id="utama">
+    <section class="hero" id="atas">
+      <div class="road" aria-hidden="true">
+        <div class="plane"></div>
+      </div>
+      <div class="hero-text">
+        <p class="status">Siswa SMK Bina Mandiri Multimedia</p>
+        <h1>Alvin Dwi Saputro</h1>
+        <p class="alias">Biasa dipanggil <strong>Chip Munk</strong></p>
+        <p class="lead">
+          Kelas 11 TKJ 2, jurusan Teknik Jaringan Komputer dan Telekomunikasi.
+          Suka bongkar jaringan di siang hari, dan menyusuri jalan saat malam.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#keahlian">Lihat keahlian</a>
+          <a class="btn" href="#rencana">Rencana setelah lulus</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="frame">
+          <span class="initials" aria-hidden="true">CM</span>
+          <img src="alvin.jpg" alt="Foto Alvin Dwi Saputro, dipanggil Chip Munk" width="400" height="500" onerror="this.remove()">
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="profil" aria-labelledby="h-profil">
+      <h2 id="h-profil">Data diri</h2>
+      <dl class="sheet">
+        <div><dt>Nama lengkap</dt><dd>Alvin Dwi Saputro</dd></div>
+        <div><dt>Nama panggilan</dt><dd>Chip Munk</dd></div>
+        <div><dt>Sekolah</dt><dd>SMK Bina Mandiri Multimedia</dd></div>
+        <div><dt>Kelas</dt><dd>11 TKJ 2</dd></div>
+        <div><dt>Jurusan</dt><dd>Teknik Jaringan Komputer dan Telekomunikasi</dd></div>
+        <div><dt>Hobi</dt><dd>Modifikasi motor dan night ride</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="keahlian" aria-labelledby="h-keahlian">
+      <h2 id="h-keahlian">Keahlian</h2>
+      <ul class="skills">
+        <li>
+          <h3>Crimping kabel</h3>
+          <p>Membuat kabel UTP straight dan crossover sesuai urutan warna standar, lalu mengujinya dengan LAN tester sampai semua jalur terbaca.</p>
+        </li>
+        <li>
+          <h3>Konfigurasi MikroTik</h3>
+          <p>Mengatur router MikroTik dari dasar: IP address, DHCP server, NAT, sampai jaringan bisa dipakai untuk internet.</p>
+        </li>
+        <li>
+          <h3>Rakit PC</h3>
+          <p>Memilih komponen yang cocok, merakit dengan rapi, memasang sistem operasi, dan memastikan PC menyala stabil.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="hobi" aria-labelledby="h-hobi">
+      <h2 id="h-hobi">Hobi</h2>
+      <div class="hobbies">
+        <article class="hobby">
+          <h3>Modifikasi motor</h3>
+          <p>Mengutak-atik tampilan dan performa motor sesuai gaya sendiri, dengan tetap memperhatikan kenyamanan dan keamanan.</p>
+        </article>
+        <article class="hobby night">
+          <h3>Night ride</h3>
+          <p>Berkendara malam hari saat jalanan lebih lengang. Helm, lampu yang menyala, dan aturan lalu lintas tetap nomor satu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="rencana" aria-labelledby="h-rencana">
+      <h2 id="h-rencana">Rencana setelah lulus</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Sekarang</h3>
+          <p>Kelas 11 TKJ 2, mengasah jaringan dan perangkat keras.</p>
+        </li>
+        <li>
+          <h3>Lulus SMK</h3>
+          <p>Menyelesaikan pendidikan di SMK Bina Mandiri Multimedia.</p>
+        </li>
+        <li>
+          <h3>Masuk Tantama</h3>
+          <p>Tujuan setelah lulus: mendaftar dan mengabdi sebagai prajurit Tantama.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Alvin Dwi Saputro (Chip Munk). Dibuat dengan HTML dan CSS, berjalan di Debian 12.</p>
+  </footer>
+</body>
+</html>
